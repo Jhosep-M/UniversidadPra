@@ -1,0 +1,53 @@
+﻿@page "/alumnos"
+@using Blazor.Shared
+@using Blazor.Clean.Services
+@inject ServicioAlumnos ServAlum
+<center><h1> Lista general de Alumnos</h1></center>
+<hr/>
+<a class="btn btn-success btn-sm " href="alumno">Agregar Alumno</a>
+<table align="center" width="80%" border="1">
+  <thead>
+    <tr>
+      <th>Codigo</th>
+      <th>Nombre</th>
+      <th>Genero</th>
+      <th>Fecha Nacimiento</th>
+      <th>Telefono</th>
+      <th>Latitud</th>
+      <th>Longitud</th>
+    </tr>
+  </thead>
+  <tbody>
+    @if (ListaAlumnos == null )
+    {
+      <tr colspan="7"> No hay alumnos  </tr>  
+     
+    }
+    else
+    {
+            foreach(var alumno in ListaAlumnos)
+            {
+                <tr> 
+                    <td>@alumno.Codigoalumno</td>
+                    <td>@alumno.Nombre </td>
+                    <td>@alumno.Genero </td>
+                    <td>@alumno.Fechanacimiento </td>
+                    <td>@alumno.Telefono </td>
+                    <td>@alumno.Latitud </td>
+                    <td>@alumno.Longitud </td>
+                    
+                </tr>
+            }    
+        }
+    </tbody>
+</table>
+
+@code {
+    List<AlumnoDTO> ListaAlumnos = null;
+    protected override async Task OnInitializedAsync()
+    {
+        ListaAlumnos = await ServAlum.Lista();
+
+    }
+
+}

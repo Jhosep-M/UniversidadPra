@@ -1,0 +1,61 @@
+﻿@page "/alumno"
+@using Blazor.Shared
+@using Blazor.Clean.Services
+@inject ServicioAlumnos ServAlum
+@inject NavigationManager ServNav
+<center><h1>Registrar nuevo alumno</h1></center>
+<hr/>
+<EditForm Model="ObjAlum" OnValidSubmit="Procesar">
+	<div>
+		<label> Nombre del alumno:</label>
+		<input type="text" class="form-control" @bind="ObjAlum.Nombre"/>
+	</div><br/>
+	<div>
+		<label> Genero:</label>
+		<select class="form-select" @bind="ObjAlum.Genero">
+			<option value="">Elije un genero</option>
+			<option value="MASCULINO">Masculino</option>
+			<option value="FEMENINO">Femenino</option>
+
+		</select>
+	</div><br />
+
+	<div>
+		<label> Fecha de nacimiento:</label>
+		<input type="date" class="form-control" @bind="ObjAlum.Fechanacimiento"/>
+	</div><br />
+
+	<div>
+		<label> Numero de telefono:</label>
+		<input type="text" class="form-control" @bind="ObjAlum.Telefono" />
+	</div><br />
+	<div>
+		<label> latitud:</label>
+		<input type="text" class="form-control" @bind="ObjAlum.Latitud"/>
+	</div><br />
+
+	<div>
+		<label> longitud:</label>
+		<input type="text" class="form-control" @bind="ObjAlum.Longitud"/>
+	</div><br />
+	 
+	<center >
+		<button type="submit" class="btn btn-primary ">Guardar</button>
+	</center>
+	<br/> <br/>
+	<a class="btn btn-primary" href="alumnos">Ver Alumnos </a>
+</EditForm>
+
+
+@code {
+	AlumnoDTO ObjAlum = new AlumnoDTO();
+	int CodDevuelto =0 ;
+	private async Task Procesar()
+	{
+		CodDevuelto = await ServAlum.Guardar(ObjAlum);
+		ServNav.NavigateTo("/Alumnos");
+	}
+
+
+
+}
