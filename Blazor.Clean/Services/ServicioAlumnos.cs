@@ -29,5 +29,37 @@ namespace Blazor.Clean.Services
             else
                 throw new Exception(Respuesta.Mensaje);
         }
-    }
+        public async Task<bool> Eliminar (int Cod)
+        {
+            var Resultado = await Http.DeleteAsync($"api/alumno/Eliminar/{Cod}");
+            var respuesta = await Resultado.Content.ReadFromJsonAsync<ResponseAPI<int>>();
+            if (respuesta!.EsCorrecto)
+                return respuesta.EsCorrecto;
+            else 
+                throw new Exception(respuesta?.Mensaje);
+
+        }
+
+        public async Task<AlumnoDTO> Buscar(int Cod)
+        {
+            // Carga los datos correctamente usando la ruta "Buscar"
+            var Resultado = await Http.GetFromJsonAsync<ResponseAPI<AlumnoDTO>>($"api/alumno/Buscar/{Cod}");
+            if (Resultado!.EsCorrecto)
+                return Resultado.Valor;
+            else
+                throw new Exception(Resultado.Mensaje);
+        }
+        public async Task<int> Modificar(AlumnoDTO NuevosDatos)
+        {
+            var Resultado = await Http.PutAsJsonAsync($"api/alumno/Modificar/{NuevosDatos.Codigoalumno}",NuevosDatos);
+            var Respuesta = await Resultado.Content.ReadFromJsonAsync<ResponseAPI<int>>();
+
+            if (Respuesta!.EsCorrecto)
+                return Respuesta.Valor;
+            else
+                throw new Exception(Respuesta?.Mensaje); 
+
+
+        }
+    } 
 }

@@ -15,6 +15,8 @@
       <th>Telefono</th>
       <th>Latitud</th>
       <th>Longitud</th>
+      <th>Botones de accion</th>
+
     </tr>
   </thead>
   <tbody>
@@ -35,7 +37,10 @@
                     <td>@alumno.Telefono </td>
                     <td>@alumno.Latitud </td>
                     <td>@alumno.Longitud </td>
-                    
+                    <td>
+                        <a class="btn btn-primary btn-sm" href="Alumno/@alumno.Codigoalumno">Modificar</a>
+                        <button type="button" class="btn btn-primary" @onclick="() => Eliminar(alumno.Codigoalumno)">Eliminar </button>
+                    </td>
                 </tr>
             }    
         }
@@ -47,6 +52,13 @@
     protected override async Task OnInitializedAsync()
     {
         ListaAlumnos = await ServAlum.Lista();
+
+    }
+    private async Task Eliminar(int Cod)
+    {
+        var AlumnoEliminado = await ServAlum.Eliminar(Cod);
+        if (AlumnoEliminado)
+            ListaAlumnos = await ServAlum.Lista();
 
     }
 

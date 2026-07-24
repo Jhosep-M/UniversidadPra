@@ -1,9 +1,11 @@
-﻿@page "/alumno"
+﻿@page "/Alumno"
+@page "/Alumno/{CodAlumnoModificar:int}"
+
 @using Blazor.Shared
 @using Blazor.Clean.Services
 @inject ServicioAlumnos ServAlum
 @inject NavigationManager ServNav
-<center><h1>Registrar nuevo alumno</h1></center>
+<center><h1>@Titulo</h1></center>
 <hr/>
 <EditForm Model="ObjAlum" OnValidSubmit="Procesar">
 	<div>
@@ -40,7 +42,7 @@
 	</div><br />
 	 
 	<center >
-		<button type="submit" class="btn btn-primary ">Guardar</button>
+		<button type="submit" class="btn btn-primary ">@btnTitulo</button>
 	</center>
 	<br/> <br/>
 	<a class="btn btn-primary" href="alumnos">Ver Alumnos </a>
@@ -48,12 +50,47 @@
 
 
 @code {
+	[Parameter]
+	public int CodAlumnoModificar { get; set; } = 0; 
+
 	AlumnoDTO ObjAlum = new AlumnoDTO();
 	int CodDevuelto =0 ;
+
+	string Titulo = "";
+	string btnTitulo = "";
+
+	protected override async Task OnInitializedAsync()
+	{
+		if(CodAlumnoModificar == 0)
+		{
+			Titulo = "Registrar un nuevo alumno";
+			btnTitulo = "Guardar alumno";
+		}
+		else
+		{   
+			Titulo = "Modificacion de datos de  un nuevo alumno";
+			btnTitulo = "Guardar modificaciones";
+			ObjAlum = await ServAlum.Buscar(CodAlumnoModificar);
+		}
+	}
+
 	private async Task Procesar()
 	{
-		CodDevuelto = await ServAlum.Guardar(ObjAlum);
-		ServNav.NavigateTo("/Alumnos");
+		int CodDevuelto = 0;
+
+		if (CodAlumnoModificar == 0)
+		{
+			CodDevuelto = await ServAlum.Guardar(ObjAlum);
+
+		}
+		else
+		{
+			CodDevuelto = await ServAlum.Modificar(ObjAlum); 
+
+		}
+		if (CodDevuelto != 0)
+			ServNav.NavigateTo("/Alumnos");
+
 	}
 
 
